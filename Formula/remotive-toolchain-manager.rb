@@ -3,9 +3,9 @@
 # renders this by substituting the @@TOKENS@@ below and pushes the result to
 # homebrew-tap/Formula/remotive-toolchain-manager.rb.
 #
-#   0.0.25       Toolchain Manager version, e.g. 0.0.16
+#   0.0.26       Toolchain Manager version, e.g. 0.0.16
 #   beamy-public-releases        public GCS bucket name (vars.RELEASE_BUCKET)
-#   55e7fc512ebf09638f25a45b3afc9ab99b2f983ccb72532601ef918c0e12e281     sha256 of the arm64-darwin archive
+#   bda9a27e61cd9335e6a63cbc56f5dcdfd15eb3d938ec7f953130937c48cd0c91     sha256 of the arm64-darwin archive
 #
 # The archive holds the Toolchain Manager (one signed, static binary), and no man
 # page: `remotive toolchain --manual` is its manual. The RemotiveCLI versions it runs
@@ -13,7 +13,7 @@
 class RemotiveToolchainManager < Formula
   desc "Installs and runs the RemotiveCLI version a workspace asks for"
   homepage "https://github.com/remotivelabs/remotivelabs-cli"
-  # version is scanned from the URL (0.0.25) — do not set it explicitly.
+  # version is scanned from the URL (0.0.26) — do not set it explicitly.
   license :cannot_represent # proprietary — see LICENSE
 
   # RemotiveCLI also installs `remotive`: only one of the two can be installed
@@ -22,8 +22,8 @@ class RemotiveToolchainManager < Formula
   # Apple Silicon (arm64) only, as RemotiveCLI
   on_macos do
     on_arm do
-      url "https://storage.googleapis.com/beamy-public-releases/remotive-toolchain-manager/0.0.25/remotive-toolchain-manager-0.0.25-arm64-darwin.tar.gz"
-      sha256 "55e7fc512ebf09638f25a45b3afc9ab99b2f983ccb72532601ef918c0e12e281"
+      url "https://storage.googleapis.com/beamy-public-releases/remotive-toolchain-manager/0.0.26/remotive-toolchain-manager-0.0.26-arm64-darwin.tar.gz"
+      sha256 "bda9a27e61cd9335e6a63cbc56f5dcdfd15eb3d938ec7f953130937c48cd0c91"
     end
   end
 
