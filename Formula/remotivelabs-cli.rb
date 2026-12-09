@@ -3,16 +3,16 @@
 # by substituting the @@TOKENS@@ below and pushes the result to
 # homebrew-tap/Formula/remotivelabs-cli.rb.
 #
-#   0.50.0       CLI version, e.g. 0.23.1
+#   0.60.0       CLI version, e.g. 0.23.1
 #   beamy-public-releases        public GCS bucket name (vars.RELEASE_BUCKET)
-#   7189358700cef076192cf5d22fe9f25fafcb826a0bddf7a4a93d4a220879bb71     sha256 of the arm64-darwin bundle
+#   fefe7c095f353dfb103d273a4229281138e9d2fe12abcdbd6d6512131723731b     sha256 of the arm64-darwin bundle
 #
 # The bundle ships its own CPython, so the formula has no Python dependency and
 # just symlinks the `remotive` wrapper into the Homebrew prefix.
 class RemotivelabsCli < Formula
   desc "CLI for operating RemotiveCloud and RemotiveBroker"
   homepage "https://github.com/remotivelabs/remotivelabs-cli"
-  # version is scanned from the URL (0.50.0) — do not set it explicitly.
+  # version is scanned from the URL (0.60.0) — do not set it explicitly.
   license :cannot_represent # proprietary — see LICENSE
 
   # The Remotive Toolchain Manager also installs `remotive`: only one of the two can be installed
@@ -21,8 +21,8 @@ class RemotivelabsCli < Formula
   # Apple Silicon (arm64) only — no Intel/x86_64 macOS build is published.
   on_macos do
     on_arm do
-      url "https://storage.googleapis.com/beamy-public-releases/remotivelabs-cli/0.50.0/remotivelabs-cli-0.50.0-arm64-darwin.tar.gz"
-      sha256 "7189358700cef076192cf5d22fe9f25fafcb826a0bddf7a4a93d4a220879bb71"
+      url "https://storage.googleapis.com/beamy-public-releases/remotivelabs-cli/0.60.0/remotivelabs-cli-0.60.0-arm64-darwin.tar.gz"
+      sha256 "fefe7c095f353dfb103d273a4229281138e9d2fe12abcdbd6d6512131723731b"
     end
   end
 
