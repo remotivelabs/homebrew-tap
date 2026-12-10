@@ -4,7 +4,6 @@
 # homebrew-tap/Formula/remotive-toolchain-manager.rb.
 #
 #   0.1.2       Toolchain Manager version, e.g. 0.0.16
-#   beamy-public-releases        public GCS bucket name (vars.RELEASE_BUCKET)
 #   2df73862766965239c67129d0bb95053d6a6f1cbc5563dea44a04ad3cca3ee55     sha256 of the arm64-darwin archive
 #
 # The archive holds the Toolchain Manager (one signed, static binary), and no man
@@ -22,7 +21,8 @@ class RemotiveToolchainManager < Formula
   # Apple Silicon (arm64) only, as RemotiveCLI
   on_macos do
     on_arm do
-      url "https://storage.googleapis.com/beamy-public-releases/remotive-toolchain-manager/0.1.2/remotive-toolchain-manager-0.1.2-arm64-darwin.tar.gz"
+      # files.remotivelabs.com, not the bucket URL: its load balancer logs downloads
+      url "https://files.remotivelabs.com/remotive-toolchain-manager/0.1.2/remotive-toolchain-manager-0.1.2-arm64-darwin.tar.gz"
       sha256 "2df73862766965239c67129d0bb95053d6a6f1cbc5563dea44a04ad3cca3ee55"
     end
   end
